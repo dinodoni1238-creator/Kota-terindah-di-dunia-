@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<title>kota terindah di dunia</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Comic Sans MS', cursive;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:#0d1b2a;
+}
+
+.scene{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:calc(var(--vh, 1vh) * 100);
+    overflow:hidden;
+}
+
+/* SPACE */
+.space{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(#0d1b2a,#1b263b);
+    transition:2s ease;
+}
+
+.star{
+    position:absolute;
+    font-size:16px;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+.earth{
+    position:absolute;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:130px;
+    transition:4s ease;
+}
+
+/* GARDEN */
+.garden{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(#87ceeb 60%, #4CAF50 60%);
+    opacity:0;
+    transition:2.5s ease;
+}
+
+.sun{
+    position:absolute;
+    top:70px;
+    right:80px;
+    width:90px;
+    height:90px;
+    background:yellow;
+    border-radius:50%;
+}
+
+/* CLOUD */
+.cloud-base{
+    position:absolute;
+    top:28%;
+    left:50%;
+    transform:translateX(-50%);
+    width:420px;
+    height:120px;
+    background:white;
+    border-radius:60px;
+}
+
+.cloud-base:before,
+.cloud-base:after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud-base:before{
+    width:150px;
+    height:150px;
+    top:-60px;
+    left:40px;
+}
+
+.cloud-base:after{
+    width:180px;
+    height:180px;
+    top:-80px;
+    right:40px;
+}
+
+.cloud{
+    position:absolute;
+    background:white;
+    width:140px;
+    height:60px;
+    border-radius:50px;
+    animation:cloudMove 30s linear infinite;
+}
+.cloud:before{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:white;
+    border-radius:50%;
+    top:-40px;
+    left:30px;
+}
+@keyframes cloudMove{
+    from{left:-200px;}
+    to{left:110%;}
+}
+
+/* TREE */
+.tree{
+    position:absolute;
+    bottom:80px;
+    width:70px;
+    height:130px;
+    background:#8B5A2B;
+}
+.tree:before{
+    content:"";
+    position:absolute;
+    bottom:100px;
+    left:-50px;
+    width:170px;
+    height:140px;
+    background:#2E8B57;
+    border-radius:50%;
+}
+
+/* FLOWER */
+.flower{
+    position:absolute;
+    bottom:60px;
+    font-size:28px;
+}
+
+/* TEXT */
+.text-top{
+    position:absolute;
+    top:18%;
+    left:50%;
+    transform:translateX(-50%);
+    max-width:600px;
+    text-align:center;
+    font-size:1.6em;
+    color:white;
+    opacity:0;
+    transition:1.5s ease;
+    z-index:10;
+}
+
+.text-cloud{
+    position:absolute;
+    top:30%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    max-width:360px;
+    text-align:center;
+    font-size:1.4em;
+    color:black;
+    opacity:0;
+    transition:1.5s ease;
+    z-index:20;
+}
+
+.show{ opacity:1; }
+
+.fadeOut{
+    opacity:0 !important;
+}
+
+/* BUTTON */
+.buttons{
+    position:absolute;
+    bottom:100px;
+    width:100%;
+    text-align:center;
+    opacity:0;
+    transition:1.5s;
+    z-index:20;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#accept{ background:#ff69b4; color:white; }
+#reject{ background:#444; color:white; }
+
+button:hover{ transform:scale(1.1); }
+
+.result{
+    position:absolute;
+    bottom:40px;
+    width:100%;
+    text-align:center;
+    font-size:1.4em;
+    color:black;
+    opacity:0;
+    transition:1s;
+    z-index:20;
+}
+
+/* LOVE EFFECT */
+.love-container{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:30;
+}
+
+.love-arrow{
+    position:absolute;
+    font-size:40px;
+    animation:arrowShoot 2s ease forwards;
+}
+
+.love-broken{
+    position:absolute;
+    font-size:40px;
+    animation:brokenFall 2s ease forwards;
+}
+
+@keyframes arrowShoot{
+    0%{ transform:translateY(100vh) scale(0.5); opacity:0; }
+    30%{opacity:1;}
+    100%{ transform:translateY(-20vh) scale(1.5); opacity:0; }
+}
+
+@keyframes brokenFall{
+    0%{ transform:translateY(-20vh); opacity:0; }
+    30%{opacity:1;}
+    100%{ transform:translateY(100vh) rotate(180deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+
+<div class="space" id="space"></div>
+<div class="star" style="top:10%;left:20%;">⭐</div>
+<div class="star" style="top:40%;left:70%;">✨</div>
+<div class="star" style="top:70%;left:30%;">🌟</div>
+
+<div class="text-top" id="text1">
+Di antara luasnya semesta ini...  
+ada satu dunia kecil yang ingin sekali aku tuju...
+</div>
+
+<div class="earth" id="earth">🌍</div>
+
+<div class="garden" id="garden">
+
+<div class="sun"></div>
+
+<div class="cloud-base"></div>
+<div class="cloud" style="top:90px;"></div>
+<div class="cloud" style="top:150px; animation-duration:35s;"></div>
+
+<div class="tree" style="left:150px;"></div>
+<div class="tree" style="right:150px;"></div>
+
+<div class="flower" style="left:45%;">🌸</div>
+<div class="flower" style="left:50%;">🌼</div>
+<div class="flower" style="left:55%;">🌷</div>
+
+<div class="text-cloud" id="text2">
+Dan setelah perjalanan panjang itu...  
+aku sadar dunia itu adalah kamu.  
+Maukah kamu berjalan bersamaku?
+</div>
+
+<div class="buttons" id="buttons">
+<button id="accept">💖 Terima</button>
+<button id="reject">💔 Tolak</button>
+</div>
+
+<div class="result" id="result"></div>
+<div class="love-container" id="loveContainer"></div>
+
+</div>
+</div>
+
+<audio id="romanticMusic" src="romantis.mp3"></audio>
+<audio id="sadMusic" src="sedih.mp3"></audio>
+
+<script>
+
+/* Fix 100vh mobile */
+function setFullHeight(){
+document.documentElement.style.setProperty('--vh', window.innerHeight * 0.01 + 'px');
+}
+setFullHeight();
+window.addEventListener('resize', setFullHeight);
+
+/* Auto fullscreen once tapped */
+document.body.addEventListener("click", function enterFullScreen(){
+if(document.documentElement.requestFullscreen){
+document.documentElement.requestFullscreen();
+}
+document.body.removeEventListener("click", enterFullScreen);
+});
+
+let romanticMusic=document.getElementById("romanticMusic");
+let sadMusic=document.getElementById("sadMusic");
+
+setTimeout(()=> text1.classList.add("show"),1000);
+
+setTimeout(()=>{
+earth.style.transform="translate(-50%,-50%) scale(6)";
+text1.classList.add("fadeOut");
+},4000);
+
+setTimeout(()=>{
+garden.style.opacity="1";
+space.style.opacity="0";
+earth.style.opacity="0";
+},7000);
+
+setTimeout(()=> text2.classList.add("show"),8500);
+setTimeout(()=> buttons.style.opacity="1",10000);
+
+accept.onclick=function(){
+sadMusic.pause(); sadMusic.currentTime=0;
+romanticMusic.play();
+result.innerHTML="makasih ya cantik udah nerima 💖";
+result.style.opacity="1";
+for(let i=0;i<10;i++){
+let love=document.createElement("div");
+love.className="love-arrow";
+love.innerHTML="💘";
+love.style.left=Math.random()*100+"%";
+loveContainer.appendChild(love);
+setTimeout(()=>love.remove(),2000);
+}
+}
+
+reject.onclick=function(){
+romanticMusic.pause(); romanticMusic.currentTime=0;
+sadMusic.play();
+result.innerHTML="maaf ganggu waktu kamu ya cantik 🥀";
+result.style.opacity="1";
+for(let i=0;i<10;i++){
+let love=document.createElement("div");
+love.className="love-broken";
+love.innerHTML="💔";
+love.style.left=Math.random()*100+"%";
+loveContainer.appendChild(love);
+setTimeout(()=>love.remove(),2000);
+}
+}
+
+</script>
+
+</body>
+</html>
